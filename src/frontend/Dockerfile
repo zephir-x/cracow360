@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 # === Stage 2: Nginx Reverse Proxy ===
-FROM nginx:alpine AS final
+FROM nginx:1.31.9-alpine AS final
 RUN rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf
 
 COPY nginx.conf /etc/nginx/nginx.conf
