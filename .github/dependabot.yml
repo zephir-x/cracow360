@@ -1,48 +1,68 @@
 version: 2
 updates:
-  # GitHub Actions workflows
+  # GitHub Actions workflows (single grouped PR)
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "sunday"
     groups:
-      actions-minor-patch:
-        update-types:
-          - "minor"
-          - "patch"
+      github-actions-all:
+        patterns:
+          - "*"
 
-  # Backend and frontend Docker base images
+  # Backend Docker base images (minor/patch only)
   - package-ecosystem: "docker"
-    directories:
-      - "/src/backend"
-      - "/src/frontend"
+    directory: "/src/backend"
     schedule:
       interval: "weekly"
       day: "sunday"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
-  # .NET solution packages (all 4 csproj files via Cracow360.sln)
+  # Frontend Docker base images (minor/patch only)
+  - package-ecosystem: "docker"
+    directory: "/src/frontend"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # .NET solution packages (grouped minor/patch only)
   - package-ecosystem: "nuget"
     directory: "/src/backend"
     schedule:
       interval: "weekly"
       day: "sunday"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
     groups:
       nuget-minor-patch:
+        patterns:
+          - "*"
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
-  # React and Vite frontend packages
+  # React and Vite frontend packages (grouped minor/patch only)
   - package-ecosystem: "npm"
     directory: "/src/frontend"
     schedule:
       interval: "weekly"
       day: "sunday"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
     groups:
       npm-minor-patch:
+        patterns:
+          - "*"
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
