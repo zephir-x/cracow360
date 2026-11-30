@@ -44,7 +44,7 @@ jobs:
 
       # Backend Development
       - name: Build and Push Backend
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./src/backend
           file: ./src/backend/Dockerfile
@@ -57,7 +57,7 @@ jobs:
 
       # Frontend Development
       - name: Build and Push Frontend
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./src/frontend
           file: ./src/frontend/Dockerfile
