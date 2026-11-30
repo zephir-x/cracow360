@@ -1,5 +1,5 @@
-﻿# === Stage 1: Build React App ===
-FROM node:22-alpine AS build
+# === Stage 1: Build React App ===
+FROM node:26-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
