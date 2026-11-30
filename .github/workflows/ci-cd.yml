@@ -31,7 +31,7 @@ jobs:
           OWNER: '${{ github.repository_owner }}'
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       # Registry login skipped on pull requests
       - name: Log in to GitHub Container Registry
