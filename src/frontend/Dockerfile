@@ -1,5 +1,5 @@
 ﻿# === Stage 1: Build React App ===
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 # === Stage 2: Nginx Reverse Proxy ===
-FROM nginx:1.31.9-alpine AS final
+FROM nginx:alpine AS final
 RUN rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf
 
 COPY nginx.conf /etc/nginx/nginx.conf
