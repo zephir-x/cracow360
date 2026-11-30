@@ -1,5 +1,5 @@
-﻿# === Stage 1: Runtime Base Image (.NET 9 ASP.NET Core) ===
-FROM mcr.microsoft.com/dotnet/aspnet:9.0-alpine AS base
+# === Stage 1: Runtime Base Image (.NET 9 ASP.NET Core) ===
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS base
 WORKDIR /app
 EXPOSE 8080
 ENV ASPNETCORE_URLS=http://+:8080
